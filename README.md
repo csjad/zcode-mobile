@@ -411,6 +411,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\android\build_apk.ps1 -Sdk "D:\A
 
 ## 十二、开源与安全（提交前必读）
 
+安全边界、令牌吊销方式、漏洞报告渠道见 [SECURITY.md](SECURITY.md)。
+
 **永远不要提交这些文件**（已在 `.gitignore` 里）：
 
 | 文件 | 里面是什么 | 泄露后果 |
