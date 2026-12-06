@@ -1,0 +1,33 @@
+# ---- 运行期数据：绝对不要提交 ----
+# config.json    主令牌（master token）
+# devices.json   每台手机配对后的设备令牌
+# identity.json  设备名 + 6 位配对码
+# tunnel.json    cloudflared 公网地址
+# logs/          任务库备份、会话日志、截图，含真实任务内容
+config.json
+devices.json
+identity.json
+tunnel.json
+logs/
+
+# ---- 构建产物 ----
+android/build/
+android/debug.keystore
+*.apk
+*.idsig
+
+# ---- 第三方二进制（各自有许可证，不随仓库分发）----
+tools/tailscale-setup.exe
+tools/cloudflared.exe
+
+# ---- 截图中间产物（docs/screenshots/ 下是脱敏图，可入库）----
+docs/screenshots/new/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+__pycache__/
+*.pyc
