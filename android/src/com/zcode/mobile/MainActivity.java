@@ -291,7 +291,7 @@ public class MainActivity extends Activity {
         TextView brandName = tv("ZCode Link", 16, TEXT);
         brandName.setTypeface(null, android.graphics.Typeface.BOLD);
         brandText.addView(brandName);
-        brandText.addView(tv("远程控制台 · v2.4.0", 11, FAINT));
+        brandText.addView(tv("远程控制台 · v2.4.1", 11, FAINT));
         brand.addView(brandText);
         scrollBody.addView(brand);
 

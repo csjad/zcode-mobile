@@ -1,6 +1,19 @@
-# ZCode Link（原 ZCode 手机端 2.0）
+# ZCode Link
 
-把电脑上的 ZCode 变成手机上的实时控制台：**看任务栏、看每个任务的思考/工具调用/待办，直接下发指令**。
+[![check](https://github.com/csjad/zcode-mobile/actions/workflows/check.yml/badge.svg)](https://github.com/csjad/zcode-mobile/actions/workflows/check.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.9%2B%20%C2%B7%20%E7%BA%AF%E6%A0%87%E5%87%86%E5%BA%93-3776ab.svg)](bridge/zcode_bridge.py)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3ddc84.svg)](android)
+[![Release](https://img.shields.io/github/v/release/csjad/zcode-mobile?include_prereleases&sort=semver)](https://github.com/csjad/zcode-mobile/releases)
+
+把电脑上的 ZCode 变成手机上的实时控制台：**看任务栏、看每个任务的思考/工具调用/待办，直接下发指令，改定时任务，切换模型**。
+
+<p>
+  <img src="docs/screenshots/05-任务列表.png" width="200" alt="任务列表">
+  <img src="docs/screenshots/02-会话详情.png" width="200" alt="会话详情">
+  <img src="docs/screenshots/06-定时任务.png" width="200" alt="定时任务">
+  <img src="docs/screenshots/07-模型选择.png" width="200" alt="模型选择">
+</p>
 
 2.0 换掉了 1.x「手输 IP + 令牌」的连接方式，改成和 WorkBuddy / 豆包手机版同一套逻辑的自建版：
 
@@ -85,13 +98,13 @@ ZCode-Mobile/
 ==============================================================
  ZCode Link 2.0.0
  设备名   你的电脑名
- 配对码   123 456
+ 配对码   123 456（首次运行时随机生成，以控制台输出为准）
 --------------------------------------------------------------
  手机打开 App →「附近的电脑」里点这台 → 输入上面的 6 位码
 --------------------------------------------------------------
  局域网   http://192.168.x.x:8787
  本机     http://127.0.0.1:8787/?k=...
- 数据库   C:\Users\...\.zcode\cli\db\db.sqlite (1910 MB)
+ 数据库   %USERPROFILE%\.zcode\cli\db\db.sqlite
 ==============================================================
 ```
 
@@ -105,7 +118,7 @@ ZCode-Mobile/
 
 ### 2. 手机端
 
-1. 安装 `ZCode-Mobile.apk`（允许未知来源）。
+1. 装 App：到 [Releases](https://github.com/csjad/zcode-mobile/releases) 下载最新 `ZCode-Mobile.apk`（允许未知来源）；或自己按第十一节打包。
 2. 打开 App → 会自动搜索附近电脑 → 点那台电脑 → 输入 6 位配对码。
 3. 之后每次打开直接进任务列表；换电脑走右上角齿轮。
 
@@ -374,12 +387,25 @@ python .\tools\selftest.py
 ## 十一、重新打包 APK
 
 ```powershell
+# SDK 在默认位置（或已设 ANDROID_HOME / ANDROID_SDK_ROOT）
 pwsh -NoProfile -ExecutionPolicy Bypass -File .\android\build_apk.ps1
+
+# 装在别处就显式指定
+pwsh -NoProfile -ExecutionPolicy Bypass -File .\android\build_apk.ps1 -Sdk "D:\Android\Sdk"
 ```
 
 依赖：Android SDK（build-tools 35 + platform android-34）、JDK 17+。走 `aapt2 → javac → d8 → zipalign → apksigner` 全离线链路，不需要 Gradle。
 
+- SDK 查找顺序：`-Sdk` 参数 → `ANDROID_SDK_ROOT` → `ANDROID_HOME` → `C:\Android\Sdk`
+- 改版本号：`android/AndroidManifest.xml` 里的 `versionCode` / `versionName`（`aapt2` 以 manifest 为准）
+- 首次构建会生成 `android/debug.keystore`（已在 `.gitignore` 里）；想用正式签名就替换成自己的 keystore
+- 产物：仓库根目录的 `ZCode-Mobile.apk`（同样不入库，走 Release 分发）
+
 > 注意用 `pwsh`（PowerShell 7）运行；Windows 自带的 PowerShell 5.1 会把脚本里的中文读成乱码导致语法错误。
+
+### 电脑端依赖
+
+桥接是**单个 Python 文件、纯标准库**（`http.server` / `sqlite3` / `socket`），不需要 `pip install` 任何东西。Python 3.9+ 即可。
 
 ---
 

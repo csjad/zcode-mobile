@@ -1,5 +1,13 @@
 # 构建 ZCode 手机端 APK（无需 Gradle）
 # 使用 Android SDK 自带 aapt2 / d8 / zipalign / apksigner
+#
+# 用法：
+#   pwsh -File .\android\build_apk.ps1
+#   pwsh -File .\android\build_apk.ps1 -Sdk "D:\Android\Sdk"
+# SDK 查找顺序：-Sdk 参数 → $env:ANDROID_SDK_ROOT → $env:ANDROID_HOME → C:\Android\Sdk
+param(
+    [string]$Sdk = ""
+)
 
 $ErrorActionPreference = "Stop"
 
@@ -8,8 +16,10 @@ $Root = Split-Path -Parent $Here
 $Build = Join-Path $Here "build"
 
 # ---------- 工具链 ----------
-$Sdk = "C:\Android\Sdk"
-if (-not (Test-Path -LiteralPath $Sdk)) { throw "找不到 Android SDK：$Sdk" }
+if (-not $Sdk) { $Sdk = $env:ANDROID_SDK_ROOT }
+if (-not $Sdk) { $Sdk = $env:ANDROID_HOME }
+if (-not $Sdk) { $Sdk = "C:\Android\Sdk" }
+if (-not (Test-Path -LiteralPath $Sdk)) { throw "找不到 Android SDK：$Sdk（用 -Sdk 指定，或设 ANDROID_HOME）" }
 
 $BuildToolsDir = Join-Path $Sdk "build-tools\35.0.0"
 if (-not (Test-Path -LiteralPath $BuildToolsDir)) {
